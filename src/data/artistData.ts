@@ -224,9 +224,8 @@ export const ALBUMS: AlbumRelease[] = [
     homeDescription: 'Full-length 2023 album rooted in Southern front-porch storytelling.',
     musicDescription:
       "Released in 2023, this album captures Ronnie's warm country and folk storytelling—honest songs written from Greensboro, Georgia, shaped by family, friends, and a lifetime of melodies.",
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAOwGrSn5UwI7DCsCXam4BeS_L4af0CtcrBPHGu0w4sfr8Pv65cg_BKvIQNvLuH32tIC0XqtC_HrYELV1tvNZlnqnvl4Wuxky9SZ5dcNmbpnHfwTHMkp0C5zCzuJayjd_Oa2aNcm44-1HxvdfsLAjZq1QOGcAP4SBDufaRZBNgw4O3Mo3T3RXv6KXez0bYsN008_Z_DKz5XlR2XrjLgzOOGB9b_dF5gw763nCN-uMB03QZory_0ERYHegg1vgbIEg',
-    imageAlt: 'Man sitting on a porch — So Far, So Good album cover',
+    imageUrl: '/covers/so-far-so-good.jpg',
+    imageAlt: 'So Far, So Good 2023 album cover',
   },
   {
     id: 'paradoxical-man',
@@ -238,8 +237,7 @@ export const ALBUMS: AlbumRelease[] = [
     homeDescription: "2020 album exploring life's turns, faith, and country-folk reflection.",
     musicDescription:
       "His 2020 full-length release pairing reflective country ballads with acoustic Americana arrangements, following the establishment of Jug's Creations publishing in 2016.",
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCpuUJaD8XRV58TggNrk69wGyiOLTe-clSrvFNK3vq-5lyYoRjjmgyyEKrmKSy-vP_NBqIHSYELQuBHk5PGY_HoA02dfJ846tS5Yx19_hScDREtr228yRIW6rKaCAnEQKlBiwdDxXfFXykuC5UuuwOSPd7bxWEivkkU6asaZ1w2EFjmDBsuJuT3BiSfVC3yq5hNEIj9Nvwcz0cy-AmMcUbnKAfGM0T2eK-xDpCSxoP3zDQMXuC9L6rD4Ki6ENSHjQ',
+    imageUrl: '/covers/paradoxical-man.jpg',
     imageAlt: 'Paradoxical Man 2020 album cover',
   },
   {
@@ -260,8 +258,7 @@ export const ALBUMS: AlbumRelease[] = [
       'True Love',
       'Never Crossed My Heart',
     ],
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAuvpkrPRRfQcYDp58RHTNQEcb8aVVwrfGDh018HaHvZ4h88mrTaszi0iRQF5FE1bO1HuFznJA5BPJ737p1UWSUkXKwJP8H9wqcDdtvb-g2kj1uuFiLsQKG0QwpfxF0fm5y3YjGT8XjosJZnf758Xz2YHmQp3doy5OfQjzbUySfc4U1a68LAemtGPpGzC4Bi6I8h2bTrb5WSuKYxP8__aBB7PiEnAd4X7to-Z9bym2Z_bkH2PS7-LQlZDc5CWE8qvZobO4',
+    imageUrl: '/covers/songs-of-a-father-ep.jpg',
     imageAlt: 'Songs of a Father – Husband – Son 2018 EP cover',
   },
 ];
