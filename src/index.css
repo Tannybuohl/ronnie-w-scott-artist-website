@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f7f0e1;
+  --cream-2: #f1e6cf;
+  --beige: #e9dcc0;
+  --ink: #2b1f14;
+  --brown: #3a2a1c;
+  --brown-soft: #5d4630;
+  --red: #9e3b2a;
+  --red-dark: #7e2d20;
+  --gold: #b98a2f;
+  --gold-soft: #d9b45f;
+  --line: rgba(58, 42, 28, 0.18);
+  --card: #fffdf7;
+}
+
+@theme {
+  /* Exact Static-Version Front Porch Americana Palette */
+  --color-cream: #f7f0e1;
+  --color-cream-2: #f1e6cf;
+  --color-beige: #e9dcc0;
+  --color-ink: #2b1f14;
+  --color-brown: #3a2a1c;
+  --color-brown-soft: #5d4630;
+  --color-red: #9e3b2a;
+  --color-red-dark: #7e2d20;
+  --color-gold: #b98a2f;
+  --color-gold-soft: #d9b45f;
+  --color-card: #fffdf7;
+
+  /* Compatibility aliases */
+  --color-barn-red: #9e3b2a;
+  --color-harvest-gold: #b98a2f;
+  --color-light-primary: #9e3b2a;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #7e2d20;
+  --color-light-secondary: #b98a2f;
+  --color-light-background: #f7f0e1;
+  --color-light-surface: #f7f0e1;
+  --color-light-surface-container-lowest: #fffdf7;
+  --color-light-surface-container-low: #f1e6cf;
+  --color-light-surface-container: #e9dcc0;
+  --color-light-on-surface: #2b1f14;
+  --color-light-on-surface-variant: #5d4630;
+  --color-light-outline: #5d4630;
+  --color-light-outline-variant: rgba(58, 42, 28, 0.18);
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-title: "Playfair Display", Georgia, serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+  --font-label: "Lora", Georgia, "Times New Roman", serif;
+
+  /* Spacing & Layout Tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Lora", Georgia, "Times New Roman", serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+
+  @media (max-width: 520px) {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .display {
+    font-family: "Playfair Display", Georgia, serif;
+    line-height: 1.12;
+    color: var(--brown);
+  }
+}
+
+/* Exact Static-Version Typographic Classes */
+.hero-kicker {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.hero-title {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: #ffffff;
+  font-size: clamp(2.9rem, 8.5vw, 5.6rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  margin: 12px 0 6px;
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.45);
+}
+
+.inner-hero-title {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: #ffffff;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 900;
+}
+
+.hero-sub {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  color: #f3e8d2;
+  max-width: 640px;
+}
+
+.hero-quote {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #ffffff;
+  max-width: 620px;
+  border-left: 3px solid var(--gold);
+  padding-left: 16px;
+}
+
+.eyebrow {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.section-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: var(--brown);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.section-rule {
+  width: 64px;
+  height: 3px;
+  background-color: var(--gold);
+  margin-top: 14px;
+}
+
+.section-intro {
+  margin-top: 12px;
+  color: var(--brown-soft);
+  font-size: 1.05rem;
+}
+
+.pull-quote {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--brown);
+}
+
+.pull-quote-cite {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--brown-soft);
+}
+
+.brand-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.28rem;
+  letter-spacing: 0.06em;
+  line-height: 1.12;
+  color: var(--brown);
+}
+
+.brand-sub {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+}
+
+.nav-link-type {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.btn-type {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.card-h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: var(--brown);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.release-cover-h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: #ffffff;
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.stream-card-h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: var(--brown);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.shop-item-h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: var(--brown);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.chapter-h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: var(--brown);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.card-meta {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.card-price {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--red);
+  line-height: 1.12;
+}
+
+.stat-number {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--gold-soft);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e8dcc4;
+}
+
+.track-rank {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.track-plays {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.footer-h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.footer-h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: var(--gold-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
