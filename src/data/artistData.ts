@@ -38,6 +38,8 @@ export interface ShopItem {
   type: 'ep' | 'single';
   subtitle?: string;
   description?: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface StreamingChannel {
@@ -411,14 +413,23 @@ export const FEATURED_EP: ShopItem = {
   type: 'ep',
   subtitle: '2018 EP',
   description: 'Complete 2018 EP release.',
+  imageUrl: '/covers/songs-of-a-father-ep.jpg',
+  imageAlt: 'Songs of a Father – Husband – Son 2018 EP cover',
 };
 
 export const SINGLES_CATALOG: ShopItem[] = [
   { id: 'single-carry-on', title: 'Carry On', price: 0.99, priceLabel: '$0.99', type: 'single' },
   { id: 'single-get-right', title: 'Get Right', price: 0.99, priceLabel: '$0.99', type: 'single' },
-  { id: 'single-hometown', title: 'Hometown', price: 0.99, priceLabel: '$0.99', type: 'single' },
-  { id: 'single-ms', title: 'MS', price: 0.99, priceLabel: '$0.99', type: 'single' },
-  { id: 'single-if-god-is-a-girl', title: 'If God is a Girl', price: 0.99, priceLabel: '$0.99', type: 'single' },
+  { id: 'single-hometown-ms', title: 'Hometown, MS', price: 0.99, priceLabel: '$0.99', type: 'single' },
+  {
+    id: 'single-if-god-is-a-girl',
+    title: 'If God is a Girl',
+    price: 0.99,
+    priceLabel: '$0.99',
+    type: 'single',
+    imageUrl: '/covers/songs-of-a-father-ep.jpg',
+    imageAlt: 'Songs of a Father – Husband – Son EP cover — If God is a Girl is an EP track',
+  },
   { id: 'single-my-fathers-says', title: "My Fathers Says It's So", price: 0.99, priceLabel: '$0.99', type: 'single' },
   { id: 'single-my-very-best-friend', title: 'My Very Best Friend', price: 0.99, priceLabel: '$0.99', type: 'single' },
   { id: 'single-rosie', title: 'Rosie', price: 0.99, priceLabel: '$0.99', type: 'single' },
