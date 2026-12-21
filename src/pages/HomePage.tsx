@@ -31,34 +31,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
         data-gsap="hero-section"
         className="border-b border-[rgba(217,180,95,0.25)] bg-gradient-to-br from-[#2b1f14] via-[#3a2a1c] to-[#4a3524]"
       >
-        <div className="max-w-[1200px] mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div className="max-w-[1200px] mx-auto px-page-margin py-[clamp(3.5rem,8vw,6.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-gutter-md">
             <div data-gsap="hero-item" className="flex flex-col">
-              <span className="hero-kicker">{ARTIST_INFO.locationShort}</span>
+              <span className="hero-kicker">GREENSBORO, GEORGIA</span>
               <h1 className="hero-title text-balance">
                 RONNIE <span className="text-[var(--gold-soft)]">W.</span> SCOTT
               </h1>
-              <p className="hero-sub">{ARTIST_INFO.tagline}</p>
             </div>
-            <p data-gsap="hero-item" className="hero-quote text-pretty">
-              {ARTIST_INFO.quote}
-            </p>
-            <div data-gsap="hero-item" className="flex flex-wrap items-center gap-4 pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate('music')}
-                className="btn-type inline-flex items-center justify-center gap-2 bg-[var(--red)] text-white hover:bg-[var(--red-dark)] px-gutter-lg py-3 rounded transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-soft)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b1f14]"
-              >
-                <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>Listen</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('connect', 'shop')}
-                className="btn-type inline-flex items-center justify-center gap-2 bg-transparent text-[#f3e8d2] border border-[rgba(243,232,210,0.45)] hover:bg-white/10 px-gutter-lg py-3 rounded transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-soft)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b1f14]"
-              >
-                <span>Shop</span>
-              </button>
+            {/* Ronnie's welcome blurb, verbatim (21 Dec 2026 round-one edit) */}
+            <div data-gsap="hero-item" className="flex flex-col gap-4 text-[#f3e8d2]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">WELCOME! Pleased to meet you!</h2>
+              <p className="text-base sm:text-lg leading-relaxed text-pretty">
+                I am a: Veteran. Survivor. Engineer. Executive. Builder. Creator. Poet. Singer. Songwriter. Musician. Believer. Dreamer. Optimist.
+              </p>
+              <p className="text-base sm:text-lg leading-relaxed text-pretty">
+                What an amazing adventure life has been! This story revolves around a humble Father, Husband, and Son - navigating the "4th quarter" of life. My sincere goal is to share my music with you and the rest of the universe. I want to make a difference in peoples lives. I want to move you. Make you smile. Make you cry. Make you think. From my heart to yours. Won't you tag along?
+              </p>
             </div>
           </div>
 
@@ -73,7 +62,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   alt={ARTIST_INFO.heroImage.alt}
                   fallbackLabel={ARTIST_INFO.name}
                   gsapRole="hero-parallax"
-                  className="w-full aspect-[4/3] object-cover rounded grayscale will-change-transform"
+                  className="w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] object-cover object-top rounded will-change-transform"
                 />
               </div>
             </figure>
@@ -270,7 +259,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="border-b border-[var(--line)] bg-[var(--cream)]">
         <div
           data-gsap="section-reveal"
-          className="max-w-[1200px] mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch"
+          className="max-w-[1200px] mx-auto px-page-margin py-[clamp(3.5rem,8vw,6.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch"
         >
           <div className="lg:col-span-7 flex flex-col justify-between gap-gutter-lg">
             <div className="flex flex-col">
