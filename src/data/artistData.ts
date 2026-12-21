@@ -74,8 +74,8 @@ export const ARTIST_INFO = {
     'ronniescott@minutemanmusic.net',
   ],
   heroImage: {
-    url: '/hero-porch.jpg',
-    alt: 'Front porch in Greensboro, Georgia',
+    url: '/ronnie-guitar.jpg',
+    alt: 'Ronnie W. Scott playing guitar',
   },
   aboutImage: {
     url: '/about-porch.jpg',
