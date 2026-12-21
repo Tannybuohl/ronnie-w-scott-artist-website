@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Mail, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import {
   ARTIST_INFO,
@@ -15,12 +15,54 @@ interface CartEntry {
   quantity: number;
 }
 
+const CART_STORAGE_KEY = 'ronnie-w-scott-cart-v1';
+// Carts saved before the Hometown/MS merge used these two ids.
+const LEGACY_CART_IDS: Record<string, string> = {
+  'single-hometown': 'single-hometown-ms',
+  'single-ms': 'single-hometown-ms',
+};
+
+function loadStoredCart(): CartEntry[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as { id: string; quantity: number }[];
+    if (!Array.isArray(parsed)) return [];
+    const catalog = [FEATURED_EP, ...SINGLES_CATALOG];
+    const byId = new Map<string, CartEntry>();
+    for (const entry of parsed) {
+      const id = LEGACY_CART_IDS[entry.id] ?? entry.id;
+      const item = catalog.find((c) => c.id === id);
+      const quantity = Math.floor(Number(entry.quantity));
+      if (!item || !Number.isFinite(quantity) || quantity <= 0) continue;
+      const existing = byId.get(id);
+      if (existing) existing.quantity += quantity;
+      else byId.set(id, { item, quantity });
+    }
+    return [...byId.values()];
+  } catch {
+    return [];
+  }
+}
+
 export function ConnectPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   useGsapReveal(pageRef);
 
   const [selectedNotice, setSelectedNotice] = useState<string | null>(null);
-  const [cart, setCart] = useState<CartEntry[]>([]);
+  const [cart, setCart] = useState<CartEntry[]>(loadStoredCart);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        CART_STORAGE_KEY,
+        JSON.stringify(cart.map((entry) => ({ id: entry.item.id, quantity: entry.quantity }))),
+      );
+    } catch {
+      // Storage unavailable (private mode etc.) — cart still works in-page.
+    }
+  }, [cart]);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -30,6 +72,23 @@ export function ConnectPage() {
     email: string;
     message: string;
   } | null>(null);
+
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterNote, setNewsletterNote] = useState<string | null>(null);
+
+  const handleNewsletterSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const addr = newsletterEmail.trim();
+    if (!addr) return;
+    const body = `Hello Ronnie,\n\nPlease add me to your newsletter mailing list.\n\nMy email: ${addr}\n\nThank you!`;
+    window.location.href = `mailto:${ARTIST_INFO.emails[0]}?subject=${encodeURIComponent(
+      'Newsletter Signup — Ronnie W. Scott',
+    )}&body=${encodeURIComponent(body)}`;
+    setNewsletterNote(
+      'Your email app should open with the signup ready to send to Ronnie — just press send there to finish joining.',
+    );
+    setNewsletterEmail('');
+  };
 
   const handleSelectShopItem = (item: ShopItem) => {
     setSelectedNotice(
@@ -134,7 +193,7 @@ export function ConnectPage() {
       </section>
 
       {/* Shop Section */}
-      <section id="shop" className="border-b border-[var(--line)] bg-[var(--cream)]">
+      <section id="shop" className="scroll-mt-24 border-b border-[var(--line)] bg-[var(--cream)]">
         <div className="max-w-[1200px] mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
           <div data-gsap="section-reveal" className="flex flex-col">
             <span className="eyebrow">Music Store</span>
@@ -147,7 +206,15 @@ export function ConnectPage() {
             data-gsap="section-reveal"
             className="bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-6"
           >
-            <div className="flex flex-col gap-1">
+            {FEATURED_EP.imageUrl && (
+              <img
+                src={FEATURED_EP.imageUrl}
+                alt={FEATURED_EP.imageAlt ?? ''}
+                className="w-36 h-36 md:w-44 md:h-44 object-cover rounded border border-[var(--line)] shrink-0"
+                loading="lazy"
+              />
+            )}
+            <div className="flex flex-col gap-1 flex-1">
               <span className="card-meta tabular-nums">{FEATURED_EP.subtitle}</span>
               <h3 className="card-h3">{FEATURED_EP.title}</h3>
               <p className="text-[var(--brown-soft)]">{FEATURED_EP.description}</p>
@@ -178,6 +245,14 @@ export function ConnectPage() {
                   data-gsap="stagger-item"
                   className="bg-[var(--card)] border border-[var(--line)] rounded p-gutter-md flex flex-col justify-between gap-4"
                 >
+                  {single.imageUrl && (
+                    <img
+                      src={single.imageUrl}
+                      alt={single.imageAlt ?? ''}
+                      className="w-full aspect-square object-cover rounded-sm border border-[var(--line)]"
+                      loading="lazy"
+                    />
+                  )}
                   <h3 className="shop-item-h3">{single.title}</h3>
                   <div className="flex items-center justify-between gap-2">
                     <span className="card-price tabular-nums">{single.priceLabel}</span>
@@ -276,6 +351,58 @@ export function ConnectPage() {
               </div>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Newsletter Signup */}
+      <section id="newsletter" className="scroll-mt-24 border-b border-[var(--line)] bg-[var(--cream)]">
+        <div
+          data-gsap="section-reveal"
+          className="max-w-[1200px] mx-auto px-page-margin py-section flex flex-col gap-gutter-md"
+        >
+          <div className="flex flex-col">
+            <span className="eyebrow">Stay in the Loop</span>
+            <h2 className="section-heading">Join Ronnie's Newsletter</h2>
+            <div className="section-rule" aria-hidden="true" />
+            <p className="section-intro text-pretty">
+              New songs, releases and news from Greensboro — straight to your inbox.
+            </p>
+          </div>
+          <form
+            onSubmit={handleNewsletterSubmit}
+            className="bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-lg flex flex-col sm:flex-row gap-3 sm:items-end"
+          >
+            <label className="flex flex-col gap-1.5 flex-1">
+              <span className="font-bold text-[0.9rem] text-[var(--brown)]">Email Address</span>
+              <div className="relative flex items-center">
+                <Mail
+                  className="w-4 h-4 absolute left-3 text-[var(--brown-soft)] pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="email"
+                  required
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="you@domain.com"
+                  inputMode="email"
+                  className="w-full bg-[var(--cream)]/40 text-[var(--ink)] placeholder-[var(--brown-soft)]/70 border border-[var(--line)] rounded-sm pl-10 pr-3 py-2.5 focus:border-[var(--red)] focus:ring-1 focus:ring-[var(--red)] focus:outline-none"
+                />
+              </div>
+            </label>
+            <button
+              type="submit"
+              className="btn-type inline-flex items-center justify-center gap-2 bg-[var(--red)] text-white hover:bg-[var(--red-dark)] px-gutter-lg py-3 rounded transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red)] focus-visible:ring-offset-2"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>Sign Up by Email</span>
+            </button>
+          </form>
+          {newsletterNote && (
+            <p className="text-[0.92rem] text-[var(--red)]" role="status">
+              {newsletterNote}
+            </p>
+          )}
         </div>
       </section>
 
