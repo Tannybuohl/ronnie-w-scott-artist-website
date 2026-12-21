@@ -54,7 +54,19 @@ export default function App() {
     }
 
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Instant, not smooth: a smooth scroll racing the page swap left the
+      // new page opening mid-scroll at the old position.
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      window.requestAnimationFrame(() =>
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }),
+      );
+    } else {
+      // Same-page anchor (e.g. Shop Music while already on Connect):
+      // pendingHash may not change, so scroll directly if target exists.
+      const target = document.getElementById(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+      }
     }
   }, []);
 
@@ -68,15 +80,24 @@ export default function App() {
 
   useEffect(() => {
     if (!pendingHash) return;
-    const timer = window.setTimeout(() => {
+    // Retry across layout/animation settling: one early smooth scroll was
+    // being overridden by GSAP reveal transforms + ScrollTrigger refresh,
+    // landing users at the top/contact area instead of the shop.
+    const scrollToTarget = () => {
       const target = document.getElementById(pendingHash);
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+        target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
         refreshScrollTriggers();
       }
-      setPendingHash(undefined);
-    }, 60);
-    return () => window.clearTimeout(timer);
+    };
+    const timers = [0, 120, 400, 900].map((delay) =>
+      window.setTimeout(scrollToTarget, delay),
+    );
+    const clearTimer = window.setTimeout(() => setPendingHash(undefined), 1000);
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      window.clearTimeout(clearTimer);
+    };
   }, [currentPage, pendingHash]);
 
   useEffect(() => {
@@ -84,6 +105,9 @@ export default function App() {
       const parsed = parseRouteFromLocation();
       setCurrentPage(parsed.page);
       setPendingHash(parsed.hash);
+      if (!parsed.hash) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
