@@ -70,7 +70,7 @@ export function MusicPage({ onNavigate }: MusicPageProps) {
                   <span className="card-meta tabular-nums">
                     {album.formatMusic} · {album.artistPageLabel}
                   </span>
-                  <p className="text-[var(--brown-soft)] max-w-prose text-pretty">
+                  <p className="text-[var(--brown-soft)] max-w-prose text-pretty whitespace-pre-line">
                     {album.musicDescription}
                   </p>
                   {album.tracks && album.tracks.length > 0 && (

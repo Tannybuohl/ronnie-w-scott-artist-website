@@ -244,7 +244,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <h3 className="card-h3">
                       {album.title}
                     </h3>
-                    <p className="text-[var(--brown-soft)] text-pretty">
+                    <p className="text-[var(--brown-soft)] text-pretty whitespace-pre-line">
                       {album.homeDescription}
                     </p>
                   </div>
