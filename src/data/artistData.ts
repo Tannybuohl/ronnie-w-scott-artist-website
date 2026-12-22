@@ -71,10 +71,7 @@ export const ARTIST_INFO = {
   locationShort: 'Greensboro, GA',
   locationFull: 'Greensboro, Georgia',
   publishing: "Jug's Creations (Est. 2016)",
-  emails: [
-    'ronniewscott@ronniewscottmusic.com',
-    'ronniescott@minutemanmusic.net',
-  ],
+  emails: ['ronniewscott@ronniewscottmusic.com'],
   heroImage: {
     url: '/ronnie-guitar.jpg',
     alt: 'Ronnie W. Scott playing guitar',
@@ -223,9 +220,10 @@ export const ALBUMS: AlbumRelease[] = [
     formatHome: '2023 · Album',
     formatMusic: '2023 · Full Album',
     artistPageLabel: 'Spotify & Apple Music Artist Page 1',
-    homeDescription: 'Full-length 2023 album rooted in Southern front-porch storytelling.',
+    homeDescription:
+      'I’ve wrestled with the Devil and tangled with Fate\nThe funeral was scheduled, but I showed up late\nBouncin’ right back up, every time life knocked me down\nAlong the way, I’ve tried to spread a little love around',
     musicDescription:
-      "Released in 2023, this album captures Ronnie's warm country and folk storytelling—honest songs written from Greensboro, Georgia, shaped by family, friends, and a lifetime of melodies.",
+      'I’ve wrestled with the Devil and tangled with Fate\nThe funeral was scheduled, but I showed up late\nBouncin’ right back up, every time life knocked me down\nAlong the way, I’ve tried to spread a little love around',
     imageUrl: '/covers/so-far-so-good.jpg',
     imageAlt: 'So Far, So Good 2023 album cover',
   },
@@ -236,9 +234,10 @@ export const ALBUMS: AlbumRelease[] = [
     formatHome: '2020 · Album',
     formatMusic: '2020 · Full Album',
     artistPageLabel: 'Spotify & Apple Music Artist Page 1',
-    homeDescription: "2020 album exploring life's turns, faith, and country-folk reflection.",
+    homeDescription:
+      'PARADOXICAL\nadjective: seemingly absurd or self-contradictory\n\nMAN\nnoun: a person that exhibits these contradictory qualities, a person that perserveres in spite of these flaws and done many good things in this world over a lifetime, a self-assessed dumbass that is at once difficult to love and impossible not to.\n\nYep, that’s me - ha!',
     musicDescription:
-      "His 2020 full-length release pairing reflective country ballads with acoustic Americana arrangements, following the establishment of Jug's Creations publishing in 2016.",
+      'PARADOXICAL\nadjective: seemingly absurd or self-contradictory\n\nMAN\nnoun: a person that exhibits these contradictory qualities, a person that perserveres in spite of these flaws and done many good things in this world over a lifetime, a self-assessed dumbass that is at once difficult to love and impossible not to.\n\nYep, that’s me - ha!',
     imageUrl: '/covers/paradoxical-man.jpg',
     imageAlt: 'Paradoxical Man 2020 album cover',
   },
@@ -249,9 +248,10 @@ export const ALBUMS: AlbumRelease[] = [
     formatHome: '2018 · EP',
     formatMusic: '2018 · EP',
     artistPageLabel: 'Spotify & Apple Music Artist Page 2',
-    homeDescription: '2018 EP inspired by family, fatherhood, and lifelong songwriting.',
+    homeDescription:
+      '2018 EP inspired by family, fatherhood and a new invention called “grand-babies”! Oh, yes - that changed everything - AGAIN!',
     musicDescription:
-      "Released in 2018, this heartfelt EP centers on the roles and relationships that inspire Ronnie's songwriting. Available in the shop for $15.00.",
+      '2018 EP inspired by family, fatherhood and a new invention called “grand-babies”! Oh, yes - that changed everything - AGAIN!',
     tracks: [
       'Walk Away',
       "Don't Suck!",
@@ -325,12 +325,12 @@ export const STREAMING_CHANNELS: StreamingChannel[] = [
     id: 'youtube',
     platform: 'YouTube',
     iconKey: 'youtube',
-    homeSubtext: 'Topic Channel',
+    homeSubtext: '@RonnieWScott',
     musicBadge: 'YouTube',
-    musicTitle: 'Ronnie W. Scott — Topic Channel',
+    musicTitle: 'Ronnie W. Scott — @RonnieWScott',
     connectBadge: 'YouTube',
-    connectTitle: 'Topic Channel Only',
-    url: 'https://www.youtube.com/channel/UCZDGxeSEs0_BZ0mtIwIvA_Q',
+    connectTitle: '@RonnieWScott',
+    url: 'https://www.youtube.com/@RonnieWScott',
   },
   {
     id: 'facebook',
@@ -368,7 +368,7 @@ export const FOOTER_PLATFORM_LINKS: {
     id: 'footer-youtube',
     label: 'YouTube',
     iconKey: 'youtube',
-    url: 'https://www.youtube.com/channel/UCZDGxeSEs0_BZ0mtIwIvA_Q',
+    url: 'https://www.youtube.com/@RonnieWScott',
   },
   {
     id: 'footer-facebook',
