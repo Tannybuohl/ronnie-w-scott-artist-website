@@ -70,6 +70,11 @@ export function Footer({ onNavigate }: FooterProps) {
           ))}
         </div>
       </div>
+      <div className="border-t border-[rgba(217,180,95,0.25)]">
+        <p className="max-w-[1200px] mx-auto px-page-margin py-4 text-center text-[0.92rem] text-[#e8dcc4]">
+          © 2026 JUG’S CREATIONS
+        </p>
+      </div>
     </footer>
   );
 }
