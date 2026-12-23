@@ -22,7 +22,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-2">
               <span className="hero-kicker">Biography</span>
-              <h1 className="inner-hero-title text-balance">The Story Behind the Songs</h1>
+              <h1 className="inner-hero-title text-balance">The Man Behind the Songs</h1>
             </div>
             <p className="hero-quote text-pretty">
               &ldquo;{ARTIST_INFO.quote}&rdquo;
