@@ -34,7 +34,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-[1200px] mx-auto px-page-margin py-[clamp(3.5rem,8vw,6.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-gutter-md">
             <div data-gsap="hero-item" className="flex flex-col">
-              <span className="hero-kicker">GREENSBORO, GEORGIA</span>
+              <span className="hero-kicker">PROUD MISSISSIPPIAN</span>
               <h1 className="hero-title text-balance">
                 RONNIE <span className="text-[var(--gold-soft)]">W.</span> SCOTT
               </h1>
@@ -201,7 +201,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* 4. Albums & Releases */}
       <section className="border-b border-[var(--line)] bg-[var(--cream-2)]">
-        <div className="max-w-[1200px] mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div className="max-w-[1200px] mx-auto px-page-margin pt-section pb-gutter-lg flex flex-col gap-gutter-xl">
           <div data-gsap="section-reveal" className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col">
               <span className="eyebrow">Discography</span>
@@ -217,17 +217,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </button>
           </div>
 
-          <div data-gsap="stagger-group" className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div data-gsap="stagger-group" className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
             {ALBUMS.map((album) => (
               <article
                 key={album.id}
                 data-gsap="stagger-item"
-                className="h-full bg-[var(--card)] border border-[var(--line)] rounded-md overflow-hidden flex flex-col"
+                className="bg-[var(--card)] border border-[var(--line)] rounded-md overflow-hidden flex flex-col"
               >
                 <button
                   type="button"
                   onClick={() => onNavigate('music')}
-                  className="text-left flex flex-col flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red)]"
+                  className="text-left flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red)]"
                 >
                   <div className="aspect-square w-full overflow-hidden bg-[var(--beige)]">
                     <ResilientImage
@@ -237,7 +237,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.02]"
                     />
                   </div>
-                  <div className="p-gutter-lg flex flex-col gap-2 flex-1">
+                  <div className="p-gutter-lg flex flex-col gap-2">
                     <span className="card-meta tabular-nums">
                       {album.formatHome}
                     </span>
@@ -259,18 +259,30 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="border-b border-[var(--line)] bg-[var(--cream)]">
         <div
           data-gsap="section-reveal"
-          className="max-w-[1200px] mx-auto px-page-margin py-[clamp(3.5rem,8vw,6.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch"
+          className="max-w-[1200px] mx-auto px-page-margin py-[clamp(3rem,7vw,5.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch"
         >
-          <div className="lg:col-span-7 flex flex-col justify-between gap-gutter-lg">
+          <div className="lg:col-span-8 flex flex-col justify-between gap-gutter-lg sm:pl-6 lg:pl-12">
             <div className="flex flex-col">
               <span className="eyebrow">The Story</span>
               <h2 className="section-heading text-balance">
                 From Mississippi to Greensboro, Georgia
               </h2>
               <div className="section-rule" aria-hidden="true" />
-              <p className="section-intro max-w-prose text-pretty">
-                A US Air Force veteran originally from Mississippi and formerly of Athens, GA, Ronnie W. Scott now calls Greensboro, Georgia home. He started writing songs at 14, founded his own publishing company Jug&apos;s Creations in 2016, and has pitched songs in Nashville—always inspired by family and friends.
-              </p>
+              {/* Ronnie's Story blurb, verbatim (23 Dec 2026 HOME page edit) */}
+              <blockquote className="mt-2 max-w-2xl">
+                <p className="font-serif italic text-xl sm:text-2xl leading-relaxed text-[var(--brown)] text-pretty">
+                  A poor boy from Mississippi, is destined for the fields
+                  <br />
+                  Dreamin about all that I could be, with a little money and some wheels
+                  <br />
+                  Leaving home at seventeen, a really rough road in front of me
+                  <br />
+                  Always learnin&apos; and workin&apos;, to become who you see
+                </p>
+                <footer className="mt-4 text-right font-serif italic text-lg text-[var(--brown-soft)]">
+                  - &ldquo;So Far, So Good&rdquo;
+                </footer>
+              </blockquote>
             </div>
             <div>
               <button
@@ -283,7 +295,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <article className="lg:col-span-5 bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <article className="lg:col-span-4 bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
             <div className="flex flex-col">
               <span className="eyebrow">Music Shop</span>
               <h2 className="section-heading">Own the Recordings</h2>
