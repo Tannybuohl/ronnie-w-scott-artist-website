@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ARTIST_INFO, BIO_CHAPTERS, type PageRoute } from '../data/artistData';
+import { ARTIST_INFO, type PageRoute } from '../data/artistData';
 import { ResilientImage } from '../components/ResilientImage';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
@@ -63,32 +63,42 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="max-w-[1200px] mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
           <div data-gsap="section-reveal" className="flex flex-col">
             <span className="eyebrow">Greensboro, Georgia</span>
-            <h2 className="section-heading">Life &amp; Songwriting</h2>
+            <h2 className="section-heading">The Storyteller</h2>
             <div className="section-rule" aria-hidden="true" />
             <blockquote className="mt-6 max-w-2xl">
               <p className="pull-quote">
-                &ldquo;{ARTIST_INFO.quote}&rdquo;
+                &ldquo;... this song hits you with one little truth-bomb after the other, fanastic!&rdquo;
               </p>
               <cite className="pull-quote-cite block mt-2">
-                — {ARTIST_INFO.name}
+                -SongTown (Comes and Goes)
               </cite>
             </blockquote>
           </div>
 
-          <div data-gsap="stagger-group" className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-            {BIO_CHAPTERS.map((chapter) => (
-              <article
-                key={chapter.id}
-                data-gsap="stagger-item"
-                className="bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-lg flex flex-col gap-gutter-sm"
-              >
-                <span className="card-meta">{chapter.kicker}</span>
-                <h3 className="chapter-h3">{chapter.title}</h3>
-                <p className="text-[var(--brown-soft)] text-pretty">
-                  {chapter.body}
-                </p>
-              </article>
-            ))}
+          {/* Ronnie's bio blurb, verbatim (23 Dec 2026), current-day photo beside it */}
+          <div data-gsap="section-reveal" className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div className="lg:col-span-7 flex flex-col gap-5 text-[var(--brown-soft)] text-base sm:text-lg leading-relaxed">
+              <p className="text-pretty">
+                I was offered a music publishing deal and beginning to get noticed. I played at The Bluebird and other venues around Memphis and Nashville. It was time to make a decision. Take the plunge and fully commit to the music? As an Electrical Engineer with a promising technical path in the real world, I had other options. I had been pretty sick and stared down mortality a couple of times. I also had 2 small children and a mortgage. My employer offered me a huge opportunity and I opted for the steady paycheck and health care. Truth is, I was scared to death. Ultimately, I became a manufacturing executive for 30 years, traveling the world, making a difference where ever I could.
+              </p>
+              <p className="text-pretty">
+                This is me today. Now the situation is much different.
+              </p>
+              <p className="text-pretty">
+                The kids are grown. I&apos;ve retired. The bills are paid. Now, it&apos;s my turn! I want to learn new things and master the craft of songwriting. I want to give my songs some light and air and see if they touch folks the way they did a long time ago. I owe it to myself.
+              </p>
+              <p className="text-pretty">
+                That&apos;s the plan! Follow along if you like. It&apos;s going to be fun!
+              </p>
+            </div>
+            <figure className="lg:col-span-5 lg:sticky lg:top-24 bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-sm">
+              <ResilientImage
+                src={ARTIST_INFO.heroImage.url}
+                alt={ARTIST_INFO.heroImage.alt}
+                fallbackLabel={ARTIST_INFO.name}
+                className="w-full aspect-[4/5] object-cover object-top rounded"
+              />
+            </figure>
           </div>
         </div>
       </section>
