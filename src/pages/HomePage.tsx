@@ -261,7 +261,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           data-gsap="section-reveal"
           className="max-w-[1200px] mx-auto px-page-margin py-[clamp(3rem,7vw,5.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch"
         >
-          <div className="lg:col-span-8 flex flex-col justify-between gap-gutter-lg sm:pl-6 lg:pl-12">
+          <div className="lg:col-span-9 flex flex-col justify-between gap-gutter-lg sm:pl-6 lg:pl-10">
             <div className="flex flex-col">
               <span className="eyebrow">The Story</span>
               <h2 className="section-heading text-balance">
@@ -269,15 +269,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </h2>
               <div className="section-rule" aria-hidden="true" />
               {/* Ronnie's Story blurb, verbatim (23 Dec 2026 HOME page edit) */}
-              <blockquote className="mt-2 max-w-2xl">
-                <p className="font-serif italic text-xl sm:text-2xl leading-relaxed text-[var(--brown)] text-pretty">
-                  A poor boy from Mississippi, is destined for the fields
-                  <br />
-                  Dreamin about all that I could be, with a little money and some wheels
-                  <br />
-                  Leaving home at seventeen, a really rough road in front of me
-                  <br />
-                  Always learnin&apos; and workin&apos;, to become who you see
+              <blockquote className="mt-2 max-w-3xl">
+                <p className="font-serif italic text-[clamp(1rem,2.4vw,1.35rem)] leading-relaxed text-[var(--brown)]">
+                  <span className="block">A poor boy from Mississippi, is destined for the fields</span>
+                  <span className="block">Dreamin about all that I could be, with a little money and some wheels</span>
+                  <span className="block">Leaving home at seventeen, a really rough road in front of me</span>
+                  <span className="block">Always learnin&apos; and workin&apos;, to become who you see</span>
                 </p>
                 <footer className="mt-4 text-right font-serif italic text-lg text-[var(--brown-soft)]">
                   - &ldquo;So Far, So Good&rdquo;
@@ -295,7 +292,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <article className="lg:col-span-4 bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <article className="lg:col-span-3 bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
             <div className="flex flex-col">
               <span className="eyebrow">Music Shop</span>
               <h2 className="section-heading">Own the Recordings</h2>
