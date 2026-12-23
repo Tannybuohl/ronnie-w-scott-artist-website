@@ -77,8 +77,8 @@ export const ARTIST_INFO = {
     alt: 'Ronnie W. Scott playing guitar',
   },
   aboutImage: {
-    url: '/about-porch.jpg',
-    alt: 'Acoustic guitar on a Southern front porch in Greensboro, Georgia',
+    url: '/about-ronnie-bluebird.jpg',
+    alt: 'Ronnie W. Scott performing with his guitar at the Bluebird Cafe',
   },
 };
 
