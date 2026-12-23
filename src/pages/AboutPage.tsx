@@ -25,7 +25,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <h1 className="inner-hero-title text-balance">The Man Behind the Songs</h1>
             </div>
             <p className="hero-quote text-pretty">
-              &ldquo;{ARTIST_INFO.quote}&rdquo;
+              &ldquo;This is me … a hundred years ago … IYKYK&rdquo;
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <button
