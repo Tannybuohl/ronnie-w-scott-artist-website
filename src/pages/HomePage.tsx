@@ -270,11 +270,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="section-rule" aria-hidden="true" />
               {/* Ronnie's Story blurb, verbatim (23 Dec 2026 HOME page edit) */}
               <blockquote className="mt-2 max-w-3xl">
-                <p className="font-serif italic text-[clamp(1rem,2.4vw,1.35rem)] leading-relaxed text-[var(--brown)]">
-                  <span className="block">A poor boy from Mississippi, is destined for the fields</span>
-                  <span className="block">Dreamin about all that I could be, with a little money and some wheels</span>
-                  <span className="block">Leaving home at seventeen, a really rough road in front of me</span>
-                  <span className="block">Always learnin&apos; and workin&apos;, to become who you see</span>
+                <p className="font-serif italic text-[clamp(0.65rem,2.6vw,1.35rem)] leading-relaxed text-[var(--brown)]">
+                  <span className="block whitespace-nowrap">A poor boy from Mississippi, is destined for the fields</span>
+                  <span className="block whitespace-nowrap">Dreamin about all that I could be, with a little money and some wheels</span>
+                  <span className="block whitespace-nowrap">Leaving home at seventeen, a really rough road in front of me</span>
+                  <span className="block whitespace-nowrap">Always learnin&apos; and workin&apos;, to become who you see</span>
                 </p>
                 <footer className="mt-4 text-right font-serif italic text-lg text-[var(--brown-soft)]">
                   - &ldquo;So Far, So Good&rdquo;
