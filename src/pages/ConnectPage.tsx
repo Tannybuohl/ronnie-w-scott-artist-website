@@ -243,17 +243,55 @@ export function ConnectPage() {
                 <div
                   key={single.id}
                   data-gsap="stagger-item"
-                  className="bg-[var(--card)] border border-[var(--line)] rounded p-gutter-md flex flex-col justify-between gap-4"
+                  className="bg-[var(--card)] border border-[var(--line)] rounded p-gutter-md flex h-full flex-col gap-4"
                 >
-                  {single.imageUrl && (
-                    <img
-                      src={single.imageUrl}
-                      alt={single.imageAlt ?? ''}
-                      className="w-full aspect-square object-cover rounded-sm border border-[var(--line)]"
-                      loading="lazy"
-                    />
-                  )}
-                  <h3 className="shop-item-h3">{single.title}</h3>
+                  <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-sm border border-[var(--line)] bg-[var(--beige)]/60">
+                    {single.imageUrl ? (
+                      <img
+                        src={single.imageUrl}
+                        alt={single.imageAlt ?? ''}
+                        className={`h-full w-full ${
+                          single.imageFit === 'contain' ? 'object-contain' : 'object-cover'
+                        }`}
+                        style={
+                          single.imagePosition
+                            ? { objectPosition: single.imagePosition }
+                            : undefined
+                        }
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="font-display text-5xl text-[var(--brown-soft)]/50"
+                      >
+                        ♪
+                      </span>
+                    )}
+                    {single.listenUrl && (
+                      <a
+                        href={single.listenUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Listen to ${single.title} on SoundCloud`}
+                        className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--red)]"
+                      />
+                    )}
+                  </div>
+                  <h3 className="shop-item-h3 mt-auto">
+                    {single.listenUrl ? (
+                      <a
+                        href={single.listenUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[var(--red)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red)]"
+                      >
+                        {single.title}
+                      </a>
+                    ) : (
+                      single.title
+                    )}
+                  </h3>
                   <div className="flex items-center justify-between gap-2">
                     <span className="card-price tabular-nums">{single.priceLabel}</span>
                     <button

@@ -93,8 +93,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </div>
             <figure className="lg:col-span-5 lg:sticky lg:top-24 bg-[var(--card)] border border-[var(--line)] rounded-md p-gutter-sm">
               <ResilientImage
-                src={ARTIST_INFO.heroImage.url}
-                alt={ARTIST_INFO.heroImage.alt}
+                src="/about-ronnie-today.jpg"
+                alt="Ronnie W. Scott today, singing into a microphone with his guitar"
                 fallbackLabel={ARTIST_INFO.name}
                 className="w-full aspect-[4/5] object-cover object-top rounded"
               />
