@@ -42,6 +42,7 @@ export interface ShopItem {
   imageAlt?: string;
   imageFit?: 'cover' | 'contain';
   imagePosition?: string;
+  listenUrl?: string;
 }
 
 export interface StreamingChannel {
@@ -424,33 +425,34 @@ export const SINGLES_CATALOG: ShopItem[] = [
   { id: 'single-get-right', title: 'Get Right', price: 0.99, priceLabel: '$0.99', type: 'single' },
   { id: 'single-hometown-ms', title: 'Hometown, MS', price: 0.99, priceLabel: '$0.99', type: 'single' },
   {
-    id: 'single-if-god-is-a-girl',
-    title: 'If God is a Girl',
+    id: 'single-lifes-too-short',
+    title: "Life's Too Short",
     price: 0.99,
     priceLabel: '$0.99',
     type: 'single',
-    imageUrl: '/covers/if-god-is-a-girl.jpg',
-    imageAlt: 'If God is a Girl — artwork chosen by Ronnie W. Scott',
+    imageUrl: '/covers/lifes-too-short.jpg',
+    imageAlt: "Life's Too Short — a green banana on a wooden table, chosen by Ronnie W. Scott",
+    listenUrl: 'https://soundcloud.com/user-452250490/lifes-too-short-lyric-video',
   },
   {
-    id: 'single-my-fathers-says',
-    title: "My Father Says It's So",
+    id: 'single-comes-and-goes',
+    title: 'Comes and Goes',
     price: 0.99,
     priceLabel: '$0.99',
     type: 'single',
-    imageUrl: '/covers/my-father-says-its-so.jpg',
-    imageAlt: "My Father Says It's So — three framed black-and-white service portraits",
-    imageFit: 'contain',
+    imageUrl: '/covers/comes-and-goes.jpg',
+    imageAlt: 'Comes and Goes — an older man seated while a party dances behind him, chosen by Ronnie W. Scott',
+    listenUrl: 'https://soundcloud.com/user-452250490/comes-and-goes',
   },
   {
-    id: 'single-my-very-best-friend',
-    title: 'My Very Best Friend',
+    id: 'single-lonely-train',
+    title: 'Lonely Train',
     price: 0.99,
     priceLabel: '$0.99',
     type: 'single',
-    imageUrl: '/covers/my-very-best-friend.jpg',
-    imageAlt: 'My Very Best Friend — Ronnie W. Scott and his very best friend overlooking a harbour town',
-    imagePosition: '72% center',
+    imageUrl: '/covers/lonely-train.jpg',
+    imageAlt: 'Lonely Train — a steam train winding through misty hills, chosen by Ronnie W. Scott',
+    listenUrl: 'https://soundcloud.com/user-452250490/the-lonely-train-f',
   },
   { id: 'single-rosie', title: 'Rosie', price: 0.99, priceLabel: '$0.99', type: 'single' },
   { id: 'single-the-one-you-love', title: 'THE ONE YOU LOVE', price: 0.99, priceLabel: '$0.99', type: 'single' },
