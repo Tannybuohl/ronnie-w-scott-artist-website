@@ -40,6 +40,8 @@ export interface ShopItem {
   description?: string;
   imageUrl?: string;
   imageAlt?: string;
+  imageFit?: 'cover' | 'contain';
+  imagePosition?: string;
 }
 
 export interface StreamingChannel {
@@ -427,11 +429,29 @@ export const SINGLES_CATALOG: ShopItem[] = [
     price: 0.99,
     priceLabel: '$0.99',
     type: 'single',
-    imageUrl: '/covers/songs-of-a-father-ep.jpg',
-    imageAlt: 'Songs of a Father – Husband – Son EP cover — If God is a Girl is an EP track',
+    imageUrl: '/covers/if-god-is-a-girl.jpg',
+    imageAlt: 'If God is a Girl — artwork chosen by Ronnie W. Scott',
   },
-  { id: 'single-my-fathers-says', title: "My Fathers Says It's So", price: 0.99, priceLabel: '$0.99', type: 'single' },
-  { id: 'single-my-very-best-friend', title: 'My Very Best Friend', price: 0.99, priceLabel: '$0.99', type: 'single' },
+  {
+    id: 'single-my-fathers-says',
+    title: "My Father Says It's So",
+    price: 0.99,
+    priceLabel: '$0.99',
+    type: 'single',
+    imageUrl: '/covers/my-father-says-its-so.jpg',
+    imageAlt: "My Father Says It's So — three framed black-and-white service portraits",
+    imageFit: 'contain',
+  },
+  {
+    id: 'single-my-very-best-friend',
+    title: 'My Very Best Friend',
+    price: 0.99,
+    priceLabel: '$0.99',
+    type: 'single',
+    imageUrl: '/covers/my-very-best-friend.jpg',
+    imageAlt: 'My Very Best Friend — Ronnie W. Scott and his very best friend overlooking a harbour town',
+    imagePosition: '72% center',
+  },
   { id: 'single-rosie', title: 'Rosie', price: 0.99, priceLabel: '$0.99', type: 'single' },
   { id: 'single-the-one-you-love', title: 'THE ONE YOU LOVE', price: 0.99, priceLabel: '$0.99', type: 'single' },
 ];
